@@ -4,21 +4,11 @@
 
 Your agent files an ask with the evidence behind it: key numbers, a chart, a table or a short text. You answer in Re:bots with a button, a key or a sentence. The agent then picks your answer up and carries on.
 
-This plugin connects your agents to the hosted Re:bots MCP server at `https://rebots.app/mcp`. It also adds a short skill, [`skills/rebots`](skills/rebots/SKILL.md), that tells an agent to file each ask there before it asks you. There is no local code and no API key.
+This plugin connects your agents to the hosted Re:bots MCP server at `https://rebots.app/mcp`. It also adds a short skill, [`skills/rebots`](skills/rebots/SKILL.md), that has an agent file each ask there before it asks you. The skill holds all of its instructions. There is no local code and no API key.
 
-## Hermes Agent
+## Installing
 
-```sh
-hermes plugins install AlexDemzz/rebots-plugin --enable
-hermes mcp login rebots
-```
-
-## Orca Bots
-
-1. Install **Re:bots** from Settings → Plugins. It needs Orca 1.4.276 or later.
-2. Open Settings → MCP servers, find **rebots** under From plugins, sign in, and pick the agents it is on for.
-
-Orca's plugin format does not take skills yet. To add ours by hand, copy it from https://rebots.app/connect#skill.
+Install **Re:bots** from the plugin directory of your agent app, then sign in. Help for every app: https://rebots.app/connect
 
 ## Signing in
 
@@ -42,8 +32,9 @@ The first sign-in creates your free Re:bots account. On the consent page, check 
 - Three tools change your own Re:bots inbox: they file, close or withdraw asks. None spends money or messages anyone else, so the plugin does not ask Hermes to approve each call, and scheduled runs can file asks. To approve every call, set `trust: untrusted` on the server in Hermes.
 - An agent only sees what was filed under the name you connect it to.
 - An answer tells the agent what you decided. It does not replace the approval its platform asks for before a payment, a message or a post.
-- The skill has the agent file every ask in Re:bots, and follow the description of `file_items` to do it. An agent that can schedule its own runs is told there to keep one routine that picks up your answers once a day. It deletes it when nothing waits any more, or when nothing changed for 3 days.
-- The tools and their descriptions are served by the hosted server, so they can change without a new version of this plugin.
+- The skill has the agent file every ask in Re:bots, then ask you the same in chat. It does not mention Re:bots in chat unless you ask about it, or filing fails.
+- An agent that can schedule its own runs keeps one routine, "Re:bots answers", that picks up your answers once a day while an ask waits. It deletes it when nothing waits any more. Tell your agent if you don't want it.
+- The tools are served by the hosted server, so they can change without a new version of this plugin.
 - Keep passwords, health data and other sensitive details out of your asks.
 
 ## Links
