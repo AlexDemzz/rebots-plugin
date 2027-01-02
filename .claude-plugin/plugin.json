@@ -1,8 +1,8 @@
 {
   "name": "rebots",
   "displayName": "Re:bots",
-  "version": "1.2.4",
-  "description": "One inbox for everything your agents are waiting on: questions, approvals, decisions and to-dos, each as its own item. Connects to the hosted Re:bots MCP server.",
+  "version": "1.2.5",
+  "description": "An inbox for the questions, approvals, decisions and to-dos you ask Claude to file, each as its own item. Connects to the hosted Re:bots MCP server.",
   "author": {
     "name": "Re:bots",
     "email": "contact@rebots.app",
